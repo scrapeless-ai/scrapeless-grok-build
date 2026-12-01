@@ -26,13 +26,13 @@ Read a live page in Grok Build Agent and inspect its source. The repository incl
 
 ## Desktop
 
-Install Grok Build desktop and Node.js LTS with npm. Get an API key from the [Scrapeless dashboard](https://app.scrapeless.com/).
+Install [Grok Build desktop](https://grok.com/product/build) and [Node.js LTS](https://nodejs.org/en/download) with npm. Open a terminal in the project and run `npx --version` to check that npx is available. Get an API key from the [Scrapeless dashboard](https://app.scrapeless.com/).
 
-Open this repository in Grok Build to use the included [project configuration](.cursor/mcp.json). To configure a different project, open that project and send this setup prompt:
+Clone this repository or extract its ZIP, then open the folder containing `verify_mcp.py` in Grok Build to use the included [project configuration](.cursor/mcp.json). To configure a different project, open that project and send this setup prompt:
 
 > Add a local stdio MCP server named scrapeless to .cursor/mcp.json. Start it with npx -y scrapeless-mcp-server@latest and set envFile to ${workspaceFolder}/.env. Preserve existing servers, add .env to .gitignore, and leave SCRAPELESS_API_KEY empty in .env.example. I will enter my key only in the project-root .env file.
 
-1. Copy `.env.example` to `.env` and enter your key locally. If you already have a `.env`, add or update just the key.
+1. If the Agent asks to create a protected configuration file, check that the path is this project’s `.cursor/mcp.json` and select **Run**. Copy `.env.example` to `.env` and enter your key after `SCRAPELESS_API_KEY=` in that copy. Leave the template value empty. If you already have a `.env`, add or update just the key.
 2. Open **Customize → MCPs → scrapeless**. Under **Source**, enable the switch for this project. Wait for **Connected**, check that `scrape_markdown` is enabled under **Tools**, then click **Done**.
 3. Open an Agent chat in the same project and send this prompt:
 
@@ -44,7 +44,7 @@ If the request times out, reload the project MCP server, wait for **Connected**,
 
 | Check | What to look for |
 | --- | --- |
-| Connection | The project server appears under **Connected**. The test workspace showed **25 tools enabled**. |
+| Connection | Under **Source**, the project server shows **Connected**. Under **Tools**, `scrape_markdown` is enabled. |
 | Tool execution | Expand the `scrapeless/scrape_markdown` call. The request contains `{"url":"https://example.com"}`. |
 | Page content | The returned notice begins “This domain is for use in documentation examples without needing permission.” The **Learn more** link points to [IANA’s example domains page](https://iana.org/help/example-domains). |
 
