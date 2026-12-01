@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "scrapeless": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "-y",
+        "scrapeless-mcp-server@latest"
+      ],
+      "envFile": "${workspaceFolder}/.env"
+    }
+  }
+}
