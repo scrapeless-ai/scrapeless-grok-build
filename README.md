@@ -26,7 +26,7 @@ Read a live page in Grok Build Agent and inspect its source. The repository incl
 
 ## Desktop
 
-Install [Grok Build desktop](https://grok.com/product/build) and [Node.js LTS](https://nodejs.org/en/download) with npm. Open a terminal in the project and run `npx --version` to check that npx is available. Get an API key from the [Scrapeless dashboard](https://app.scrapeless.com/).
+Install [Grok Build desktop](https://grok.com/product/build) and [the latest Node.js LTS release](https://nodejs.org/en/download) with npm. Open a terminal in the project and run `npx --version` to check that npx is available. Get an API key from the [Scrapeless dashboard](https://app.scrapeless.com/).
 
 Clone this repository or extract its ZIP, then open the folder containing `verify_mcp.py` in Grok Build to use the included [project configuration](.cursor/mcp.json). To configure a different project, open that project and send this setup prompt:
 
@@ -52,7 +52,7 @@ The Agent quoted the second sentence as well: “This is not a service; avoid re
 
 ## Terminal
 
-With Python 3.9 or later, run these commands from the repository root in sh, bash, or zsh:
+With the latest version of Python installed, run these commands from the repository root in sh, bash, or zsh:
 
 ```sh
 ( set -a; . ./.env; python3 verify_mcp.py )
